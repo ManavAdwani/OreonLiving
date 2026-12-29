@@ -10,7 +10,7 @@
                 <h3 class="admin-card-title">Add Earthen Piece to Catalog</h3>
                 <span style="font-size: 0.8125rem; color: var(--admin-text-muted);">Enter product narrative, workshop dimensions, pricing, and upload high-res photography.</span>
             </div>
-            <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Products</a>
+            <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">Back to Products</a>
         </div>
 
         <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" style="padding: 2rem;">

@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\UpiReward;
 use App\Services\CartService;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class CartController extends Controller
@@ -18,7 +18,12 @@ class CartController extends Controller
     public function index(): View
     {
         $calculations = $this->cartService->getCalculations();
-        return view('web.cart.index', $calculations);
+        $user = Auth::user();
+        $eligibleUpiReward = $user ? UpiReward::findEligibleFor($user) : null;
+
+        return view('web.cart.index', array_merge($calculations, [
+            'eligibleUpiReward' => $eligibleUpiReward,
+        ]));
     }
 
     public function add(Request $request)

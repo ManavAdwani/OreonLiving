@@ -51,6 +51,19 @@
                 <input type="password" name="password_confirmation" required class="form-control" placeholder="••••••••">
             </div>
 
+            <div class="form-group" style="margin-top: 1.25rem; padding: 1rem; background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+                <p style="font-size: 0.85rem; color: var(--color-text); line-height: 1.55; margin-bottom: 0.75rem;">
+                    By signing up, you agree to receive occasional promotional emails from us. We value you and your time, so we promise not to spam your inbox.
+                </p>
+                <label for="marketingConsent" style="display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.875rem; font-weight: 600; color: var(--color-text); cursor: pointer;">
+                    <input type="checkbox" id="marketingConsent" name="marketing_consent" value="1" required {{ old('marketing_consent') ? 'checked' : '' }} style="width: 18px; height: 18px; accent-color: var(--color-clay); cursor: pointer;">
+                    <span>I agree</span>
+                </label>
+                @error('marketing_consent')
+                    <span class="form-error" style="display: block; margin-top: 0.45rem;">{{ $message }}</span>
+                @enderror
+            </div>
+
             <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem; margin-bottom: 1.5rem;">
                 Create Account
             </button>

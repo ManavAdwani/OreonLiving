@@ -7,7 +7,7 @@
     <div class="admin-card">
         <div class="admin-card-header">
             <h3 class="admin-card-title">Modify Coupon</h3>
-            <a href="{{ route('admin.coupons.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Coupons</a>
+            <a href="{{ route('admin.coupons.index') }}" class="btn btn-secondary btn-sm">Back to Coupons</a>
         </div>
 
         <form action="{{ route('admin.coupons.update', $coupon->id) }}" method="POST" style="padding: 2rem;">

@@ -32,7 +32,7 @@
 
             <div>
                 <h3 style="font-size: 1.25rem; color: var(--color-text); margin-bottom: 0.5rem;">4. Intellectual Property</h3>
-                <p>All trademarks, custom photography, product descriptions, visual layouts, and brand assets are the exclusive property of Oréon Living Private Limited.</p>
+                <p>All trademarks, custom photography, product descriptions, visual layouts, and brand assets are the exclusive property of Oréon Living.</p>
             </div>
         </div>
     </div>

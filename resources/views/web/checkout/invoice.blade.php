@@ -121,7 +121,7 @@
                 <div class="brand-title">ORÉON LIVING</div>
                 <div style="font-size: 12px; color: #B85D3B; font-weight: 600; letter-spacing: 0.15em;">AUTHENTIC EARTHEN GOODS</div>
                 <p style="margin-top: 8px; color: #6B7280; font-size: 12px;">
-                    Oréon Living Private Limited<br>
+                    Oréon Living<br>
                     42 Pottery Lane, Heritage Crafts District<br>
                     Bengaluru, Karnataka 560001, India<br>
                     GSTIN: 29AABCO1234F1Z8

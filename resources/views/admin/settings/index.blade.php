@@ -213,26 +213,38 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
                 <div class="form-group">
                     <label class="form-label">Instagram Profile URL</label>
-                    <input type="url" name="instagram_url" class="form-control" value="{{ old('instagram_url', $settings['instagram_url'] ?? 'https://instagram.com/oreonliving') }}" placeholder="https://instagram.com/yourhandle">
+                    <input type="url" name="instagram_url" class="form-control" value="{{ old('instagram_url', $settings['instagram_url'] ?? 'https://www.instagram.com/oreonliving/') }}" placeholder="https://www.instagram.com/oreonliving/">
                     @error('instagram_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Facebook Page URL</label>
-                    <input type="url" name="facebook_url" class="form-control" value="{{ old('facebook_url', $settings['facebook_url'] ?? 'https://facebook.com/oreonliving') }}" placeholder="https://facebook.com/yourpage">
+                    <input type="url" name="facebook_url" class="form-control" value="{{ old('facebook_url', $settings['facebook_url'] ?? 'https://www.facebook.com/share/1FV5gSqnms/') }}" placeholder="https://www.facebook.com/share/1FV5gSqnms/">
                     @error('facebook_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Pinterest Portfolio URL</label>
-                    <input type="url" name="pinterest_url" class="form-control" value="{{ old('pinterest_url', $settings['pinterest_url'] ?? '') }}" placeholder="https://pinterest.com/yourhandle">
-                    @error('pinterest_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
+                    <label class="form-label">X (Twitter) Profile URL</label>
+                    <input type="url" name="x_url" class="form-control" value="{{ old('x_url', $settings['x_url'] ?? 'https://x.com/oreonliving') }}" placeholder="https://x.com/oreonliving">
+                    @error('x_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">YouTube Studio Channel URL</label>
-                    <input type="url" name="youtube_url" class="form-control" value="{{ old('youtube_url', $settings['youtube_url'] ?? '') }}" placeholder="https://youtube.com/@yourchannel">
+                    <input type="url" name="youtube_url" class="form-control" value="{{ old('youtube_url', $settings['youtube_url'] ?? 'https://www.youtube.com/@oreonliving') }}" placeholder="https://www.youtube.com/@oreonliving">
                     @error('youtube_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pinterest Portfolio URL</label>
+                    <input type="url" name="pinterest_url" class="form-control" value="{{ old('pinterest_url', $settings['pinterest_url'] ?? 'https://pin.it/4WLMp9jMb') }}" placeholder="https://pin.it/4WLMp9jMb">
+                    @error('pinterest_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">LinkedIn Company URL</label>
+                    <input type="url" name="linkedin_url" class="form-control" value="{{ old('linkedin_url', $settings['linkedin_url'] ?? 'https://www.linkedin.com/company/oreon-living') }}" placeholder="https://www.linkedin.com/company/oreon-living">
+                    @error('linkedin_url') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
                 </div>
             </div>
         </div>
@@ -250,7 +262,7 @@
 
             <div class="form-group">
                 <label class="form-label">Default Site Meta Title</label>
-                <input type="text" name="meta_title_default" class="form-control" value="{{ old('meta_title_default', $settings['meta_title_default'] ?? 'Oreon Living | Natural Earthen Clay & Terracotta Lifestyle') }}" placeholder="e.g. Oreon Living | Natural Earthen Clay & Terracotta Lifestyle">
+                <input type="text" name="meta_title_default" class="form-control" value="{{ old('meta_title_default', $settings['meta_title_default'] ?? 'ORÉON LIVING | Premium Sustainable Handcrafted Home & Living') }}" placeholder="ORÉON LIVING | Premium Sustainable Handcrafted Home & Living">
                 <span style="font-size: 0.75rem; color: var(--color-text-muted);">Recommended length: 50-60 characters for optimal Google search snippet appearance.</span>
                 @error('meta_title_default') <span class="text-xs" style="color: var(--color-danger);">{{ $message }}</span> @enderror
             </div>

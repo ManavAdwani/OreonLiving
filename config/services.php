@@ -35,4 +35,21 @@ return [
         ],
     ],
 
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'), // log, msg91, twilio, webhook
+        'msg91_auth_key' => env('MSG91_AUTH_KEY'),
+        'msg91_template_id' => env('MSG91_TEMPLATE_ID'),
+        'twilio_sid' => env('TWILIO_SID'),
+        'twilio_token' => env('TWILIO_AUTH_TOKEN'),
+        'twilio_from' => env('TWILIO_FROM_NUMBER'),
+        'webhook_url' => env('SMS_WEBHOOK_URL'),
+    ],
+
+    'whatsapp' => [
+        'driver' => env('WHATSAPP_DRIVER', 'log'), // log, meta, webhook
+        'token' => env('WHATSAPP_ACCESS_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'webhook_url' => env('WHATSAPP_WEBHOOK_URL'),
+    ],
+
 ];

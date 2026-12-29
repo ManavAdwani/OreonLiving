@@ -49,7 +49,7 @@
                     <td><strong>₹{{ number_format($customer->orders_sum_total ?? 0, 2) }}</strong></td>
                     <td style="text-align: right;">
                         <a href="{{ route('admin.customers.show', $customer->id) }}" class="btn btn-secondary btn-sm">
-                            View Profile &rarr;
+                            View Profile
                         </a>
                     </td>
                 </tr>

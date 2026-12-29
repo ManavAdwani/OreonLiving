@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\UpiRewardController as AdminUpiRewardController;
 use App\Http\Controllers\Web\AccountController;
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\CartController;
@@ -38,6 +39,7 @@ Route::get('/shop/{category}', [CatalogController::class, 'category'])->name('sh
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
 Route::post('/product/{slug}/review', [ProductController::class, 'storeReview'])->name('product.review');
 Route::post('/api/check-pincode', [ProductController::class, 'checkPincode'])->name('api.check-pincode');
+Route::get('/api/search-suggestions', [SearchController::class, 'suggestions'])->name('api.search-suggestions');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 
 // Cart Operations
@@ -50,13 +52,16 @@ Route::prefix('cart')->name('cart.')->group(function () {
     Route::post('/coupon/remove', [CartController::class, 'removeCoupon'])->name('coupon.remove');
 });
 
-// Checkout Operations
-Route::prefix('checkout')->name('checkout.')->group(function () {
+// Checkout Operations (Authentication Required)
+Route::prefix('checkout')->name('checkout.')->middleware('auth')->group(function () {
     Route::get('/', [CheckoutController::class, 'index'])->name('index');
+    Route::post('/otp/send', [CheckoutController::class, 'sendOtp'])->middleware('throttle:10,1')->name('otp.send');
+    Route::post('/otp/verify', [CheckoutController::class, 'verifyOtp'])->middleware('throttle:20,1')->name('otp.verify');
+    Route::post('/prepare-payment', [CheckoutController::class, 'preparePayment'])->name('prepare-payment');
     Route::post('/', [CheckoutController::class, 'store'])->name('store');
 });
-Route::get('/order/confirmation/{order_number}', [CheckoutController::class, 'confirmation'])->name('order.confirmation');
-Route::get('/order/{order_number}/invoice', [CheckoutController::class, 'invoice'])->name('order.invoice');
+Route::get('/order/confirmation/{order_number}', [CheckoutController::class, 'confirmation'])->middleware('auth')->name('order.confirmation');
+Route::get('/order/{order_number}/invoice', [CheckoutController::class, 'invoice'])->middleware('auth')->name('order.invoice');
 
 // Customer Authentication
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -124,6 +129,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
             Route::get('orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
             Route::post('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+            Route::post('orders/{order}/resend-whatsapp', [AdminOrderController::class, 'resendWhatsapp'])->name('orders.resend-whatsapp');
+        });
+
+        // UPI 5% Next-Order Rewards Tracking
+        Route::middleware('admin.role:orders')->group(function () {
+            Route::get('upi-rewards', [AdminUpiRewardController::class, 'index'])->name('upi-rewards.index');
         });
 
         // Customers

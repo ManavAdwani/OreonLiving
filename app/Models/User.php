@@ -19,6 +19,8 @@ class User extends Authenticatable
         'phone',
         'role',
         'is_active',
+        'marketing_consent',
+        'marketing_consent_at',
         'password',
     ];
 
@@ -31,6 +33,8 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'marketing_consent' => 'boolean',
+            'marketing_consent_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
@@ -54,6 +58,11 @@ class User extends Authenticatable
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function upiRewards(): HasMany
+    {
+        return $this->hasMany(UpiReward::class);
     }
 
     // Role checks

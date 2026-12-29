@@ -35,7 +35,7 @@
                 
                 @if($user->isStaff())
                     <a href="{{ route('admin.dashboard') }}" style="padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--color-clay); font-weight: 600; border: 1px dashed var(--color-clay); margin-top: 0.5rem;">
-                        Staff Admin Portal &rarr;
+                        Staff Admin Portal
                     </a>
                 @endif
 
@@ -70,7 +70,7 @@
             <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden;">
                 <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
                     <h3 style="font-size: 1.125rem; font-weight: 600;">Recent Orders</h3>
-                    <a href="{{ route('account.orders') }}" style="font-size: 0.8125rem; color: var(--color-clay); font-weight: 600;">View All Orders &rarr;</a>
+                    <a href="{{ route('account.orders') }}" style="font-size: 0.8125rem; color: var(--color-clay); font-weight: 600;">View All Orders</a>
                 </div>
 
                 @if($recentOrders->isEmpty())

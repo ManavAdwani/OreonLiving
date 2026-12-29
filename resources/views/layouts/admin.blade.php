@@ -63,6 +63,10 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                     <span>Orders</span>
                 </a>
+                <a href="{{ route('admin.upi-rewards.index') }}" class="admin-nav-item {{ request()->routeIs('admin.upi-rewards.*') ? 'active' : '' }}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                    <span>UPI 5% Rewards</span>
+                </a>
             @endif
 
             @if(auth()->user()->canAccessSection('customers'))
@@ -138,7 +142,7 @@
                 <div class="admin-user-role">{{ str_replace('_', ' ', auth()->user()->role) }}</div>
             </div>
             <div class="flex justify-between items-center" style="margin-top: 0.75rem;">
-                <a href="{{ route('home') }}" target="_blank" style="font-size: 0.75rem; color: #D6D3D1; text-decoration: underline;">View Live Store &nearr;</a>
+                <a href="{{ route('home') }}" target="_blank" style="font-size: 0.75rem; color: #D6D3D1; text-decoration: underline;">View Live Store</a>
                 <form action="{{ route('admin.logout') }}" method="POST" style="margin: 0;">
                     @csrf
                     <button type="submit" style="font-size: 0.75rem; color: #F87171; background: none; border: none; cursor: pointer;">Logout</button>
@@ -158,7 +162,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <span class="status-pill status-confirmed hide-mobile">{{ str_replace('_', ' ', auth()->user()->role) }}</span>
-                <a href="{{ route('home') }}" target="_blank" class="btn btn-secondary btn-sm">Storefront &nearr;</a>
+                <a href="{{ route('home') }}" target="_blank" class="btn btn-secondary btn-sm">Storefront</a>
             </div>
         </header>
 

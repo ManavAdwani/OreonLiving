@@ -72,7 +72,7 @@
                                 <div style="background: var(--color-surface-subtle); padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.8125rem; margin-bottom: 1.25rem;">
                                     <strong>Tracking:</strong> {{ $order->carrier_name ?: 'Express' }} &bull; {{ $order->tracking_number }}
                                     @if($order->tracking_url)
-                                        <a href="{{ $order->tracking_url }}" target="_blank" style="color: var(--color-clay); text-decoration: underline; margin-left: 0.5rem;">Live Courier Link &rarr;</a>
+                                        <a href="{{ $order->tracking_url }}" target="_blank" style="color: var(--color-clay); text-decoration: underline; margin-left: 0.5rem;">Live Courier Link</a>
                                     @endif
                                 </div>
                             @endif
@@ -82,7 +82,7 @@
                                     Download Tax Invoice
                                 </a>
                                 <a href="{{ route('account.orders.detail', $order->order_number) }}" class="btn btn-secondary btn-sm">
-                                    View Full Details &rarr;
+                                    View Full Details
                                 </a>
                             </div>
                         </div>

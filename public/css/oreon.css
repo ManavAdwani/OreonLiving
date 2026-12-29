@@ -483,12 +483,26 @@ h6, .kicker, .overline {
     border-radius: var(--radius-sm);
     overflow: hidden;
     margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card-image a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 
 .product-card-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
+    display: block;
+    margin: 0 auto;
     transition: transform var(--transition-slow), opacity var(--transition-base);
 }
 
@@ -1825,6 +1839,387 @@ h6, .kicker, .overline {
     .parallax-immersion-banner {
         min-height: 320px;
     }
+}
+
+/* ==========================================================================
+   Announcement Bar Separator
+   ========================================================================== */
+.announcement-sep {
+    display: inline-block;
+    margin: 0 0.6rem;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   Footer Social Media Icons
+   ========================================================================== */
+.footer-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.footer-social-icons a {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #E7E5E4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer-social-icons a:hover {
+    background-color: var(--color-clay);
+    border-color: var(--color-clay);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Live Search Pop-up Overlay
+   ========================================================================== */
+.search-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(28, 25, 23, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1200;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 5.5rem 1rem 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.search-modal-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-modal {
+    width: 100%;
+    max-width: 660px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+    transform: translateY(-12px);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-modal-backdrop.active .search-modal {
+    transform: translateY(0);
+}
+
+.search-modal-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.search-modal-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.search-modal-icon {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.search-modal-form input {
+    flex: 1;
+    font-size: 1.05rem;
+    padding: 0.45rem 0;
+    color: var(--color-text);
+    background: transparent;
+}
+
+.search-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    background: var(--color-surface-subtle);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.search-modal-close:hover {
+    background-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.search-modal-body {
+    padding: 1rem 1.25rem 1.25rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.search-modal-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-clay);
+    margin-bottom: 0.75rem;
+}
+
+.search-suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0.65rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast);
+}
+
+.search-suggestion-item:hover {
+    background-color: var(--color-surface-subtle);
+}
+
+.search-suggestion-item img {
+    width: 52px;
+    height: 60px;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.search-suggestion-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-suggestion-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+}
+
+.search-suggestion-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggestion-price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-clay);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Catalog Filter Dropdown
+   ========================================================================== */
+.filter-dropdown-wrapper {
+    position: relative;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.filter-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 1.25rem;
+}
+
+.filter-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    padding: 0.55rem 1.15rem;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-dropdown-trigger:hover {
+    background-color: var(--color-clay-light);
+    border-color: var(--color-clay);
+}
+
+.filter-dropdown-chevron {
+    transition: transform 200ms ease;
+    color: var(--color-clay);
+}
+
+.filter-dropdown-wrapper.open .filter-dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+.filter-dropdown-panel {
+    display: none;
+    padding: 1.5rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.filter-dropdown-wrapper.open .filter-dropdown-panel {
+    display: block;
+}
+
+.filter-dropdown-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.8fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .filter-dropdown-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.filter-cat-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.9rem;
+    font-size: 0.8125rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text);
+    transition: all var(--transition-fast);
+}
+
+.filter-cat-pill:hover,
+.filter-cat-pill.active {
+    background-color: var(--color-clay);
+    border-color: var(--color-clay);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Clean Pagination (Fixes Oversized Tailwind SVGs)
+   ========================================================================== */
+.oreon-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+}
+
+.oreon-pagination-info {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+}
+
+.oreon-pagination-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.oreon-pagination-list li .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.oreon-pagination-list li .page-link svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.oreon-pagination-list li a.page-link:hover {
+    border-color: var(--color-clay);
+    color: var(--color-clay);
+    background-color: var(--color-clay-light);
+}
+
+.oreon-pagination-list li.active .page-link {
+    background-color: var(--color-clay);
+    border-color: var(--color-clay);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.oreon-pagination-list li.disabled .page-link {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Order Confirmation Success Sticker
+   ========================================================================== */
+.order-success-sticker {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 1.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: stickerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stickerPop {
+    0% { transform: scale(0.55) rotate(-8deg); opacity: 0; }
+    70% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
 

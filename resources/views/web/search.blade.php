@@ -60,7 +60,7 @@
                     <img src="{{ $cat->image ?: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80' }}" alt="{{ $cat->name }}" loading="lazy">
                     <div class="category-card-content">
                         <h4 class="category-card-title" style="font-size: 1.4rem;">{{ $cat->name }}</h4>
-                        <span class="category-card-link">Explore Collection &rarr;</span>
+                        <span class="category-card-link">Explore Collection</span>
                     </div>
                 </a>
             @endforeach

@@ -18,7 +18,7 @@ class ProductController extends Controller
     {
         $product = Product::published()
             ->where('slug', $slug)
-            ->with(['images', 'category', 'variants', 'approvedReviews'])
+            ->with(['images', 'category', 'variants', 'approvedReviews', 'faqs' => fn ($q) => $q->active()])
             ->firstOrFail();
 
         $relatedProducts = Product::published()

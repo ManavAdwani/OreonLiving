@@ -7,7 +7,7 @@
     <div class="admin-card">
         <div class="admin-card-header">
             <h3 class="admin-card-title">New Category Definition</h3>
-            <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Categories</a>
+            <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary btn-sm">Back to Categories</a>
         </div>
 
         <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data" style="padding: 2rem;">

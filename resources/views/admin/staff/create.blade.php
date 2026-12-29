@@ -7,7 +7,7 @@
     <div class="admin-card">
         <div class="admin-card-header">
             <h3 class="admin-card-title">Add Staff Member</h3>
-            <a href="{{ route('admin.staff.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Staff</a>
+            <a href="{{ route('admin.staff.index') }}" class="btn btn-secondary btn-sm">Back to Staff</a>
         </div>
 
         <form action="{{ route('admin.staff.store') }}" method="POST" style="padding: 2rem;">

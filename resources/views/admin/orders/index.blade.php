@@ -86,7 +86,7 @@
                     </td>
                     <td style="text-align: right;">
                         <a href="{{ route('admin.orders.show', $order->id) }}" class="btn btn-primary btn-sm">
-                            Manage &rarr;
+                            Manage
                         </a>
                     </td>
                 </tr>

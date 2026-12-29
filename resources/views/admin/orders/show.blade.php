@@ -16,9 +16,9 @@
                 </div>
                 <div class="flex gap-1">
                     <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank" class="btn btn-secondary btn-sm">
-                        Print Tax Invoice &nearr;
+                        Print Tax Invoice
                     </a>
-                    <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Orders</a>
+                    <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary btn-sm">Back to Orders</a>
                 </div>
             </div>
 
@@ -120,6 +120,12 @@
                             <span>&minus; ₹{{ number_format($order->discount, 2) }}</span>
                         </div>
                     @endif
+                    @if($order->upi_discount_applied > 0)
+                        <div class="flex justify-between" style="font-size: 0.875rem; color: #2D6A4F; margin-bottom: 0.4rem;">
+                            <span>UPI 5% Reward Redeemed:</span>
+                            <span>Included (&minus; ₹{{ number_format($order->upi_discount_applied, 2) }})</span>
+                        </div>
+                    @endif
                     <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.4rem;">
                         <span class="text-muted">Shipping Fee:</span>
                         <span>₹{{ number_format($order->shipping_fee, 2) }}</span>
@@ -137,13 +143,50 @@
     <div>
         <!-- WhatsApp Customer Update Button (PDF item 110, 150) -->
         <div class="admin-card" style="padding: 1.5rem; background: #F0FFF4; border: 1.5px solid #25D366; text-align: center; margin-bottom: 1.5rem;">
-            <h4 style="font-size: 1rem; color: #1E7E34; margin-bottom: 0.5rem;">Notify Customer on WhatsApp</h4>
-            <p style="font-size: 0.8125rem; color: #4B5563; margin-bottom: 1rem;">
-                Send pre-filled status, tracking number, and delivery estimate directly to the customer's WhatsApp.
+            <h4 style="font-size: 1rem; color: #1E7E34; margin-bottom: 0.5rem;">Automated WhatsApp Confirmation</h4>
+            <p style="font-size: 0.8125rem; color: #4B5563; margin-bottom: 0.75rem;">
+                @if($order->whatsapp_confirmation_sent_at)
+                    Last dispatch: <strong>{{ strtoupper($order->whatsapp_confirmation_status ?? 'logged') }}</strong> on {{ $order->whatsapp_confirmation_sent_at->format('d M Y, h:i A') }}
+                @else
+                    No automated WhatsApp delivery confirmation recorded yet.
+                @endif
             </p>
-            <a href="{{ $whatsappNotifyUrl }}" target="_blank" rel="noopener" class="btn btn-block" style="background-color: #25D366; color: #FFFFFF;">
-                Open Customer Chat on WhatsApp &rarr;
-            </a>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <form action="{{ route('admin.orders.resend-whatsapp', $order->id) }}" method="POST" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="btn btn-dark btn-block btn-sm">Resend Auto WhatsApp Confirmation</button>
+                </form>
+                <a href="{{ $whatsappNotifyUrl }}" target="_blank" rel="noopener" class="btn btn-block btn-sm" style="background-color: #25D366; color: #FFFFFF;">
+                    Open Customer Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- UPI Payment & 5% Reward Tracking Card -->
+        <div class="admin-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-text-muted); margin-bottom: 0.85rem; font-weight: 600;">
+                UPI Payment &amp; 5% Reward
+            </h4>
+            <div style="font-size: 0.875rem; line-height: 1.65;">
+                <p><strong>Method:</strong> {{ strtoupper($order->payment_method) }}</p>
+                <p><strong>Status:</strong> {{ ucfirst($order->payment_status) }}</p>
+                <p><strong>UTR / Ref ID:</strong> <span style="font-family: monospace;">{{ $order->payment_reference ?: '—' }}</span></p>
+                @if($order->earnedUpiReward)
+                    <p style="margin-top: 0.5rem;">
+                        <strong>Next-Order 5% Reward:</strong>
+                        @if($order->earnedUpiReward->status === 'eligible')
+                            <span class="badge badge-success">Eligible (Unused)</span>
+                        @else
+                            <span class="badge badge-dark">Redeemed</span>
+                        @endif
+                    </p>
+                @endif
+                @if($order->redeemedUpiReward)
+                    <p style="margin-top: 0.35rem; color: #2D6A4F;">
+                        <strong>Claimed 5% Reward:</strong> Applied ₹{{ number_format((float) $order->upi_discount_applied, 2) }} off
+                    </p>
+                @endif
+            </div>
         </div>
 
         <!-- Customer Card -->

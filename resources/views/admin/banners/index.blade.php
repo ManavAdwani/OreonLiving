@@ -44,7 +44,7 @@
                         @endif
                     </td>
                     <td>
-                        <span style="font-size: 0.8125rem;">{{ $banner->button_text }} &rarr; <code>{{ $banner->button_url }}</code></span>
+                        <span style="font-size: 0.8125rem;">{{ $banner->button_text }} &middot; <code>{{ $banner->button_url }}</code></span>
                     </td>
                     <td>{{ $banner->sort_order }}</td>
                     <td>

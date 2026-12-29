@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\WebsiteSetting;
 use App\Services\AuditLogService;
+use App\Services\WhatsAppService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -39,7 +40,7 @@ class OrderController extends Controller
 
     public function show(Order $order): View
     {
-        $order->load(['items.product.images', 'user']);
+        $order->load(['items.product.images', 'user', 'whatsappLogs', 'earnedUpiReward', 'redeemedUpiReward']);
         $whatsappNumber = WebsiteSetting::get('whatsapp_number', '919876543210');
         $customerPhone = preg_replace('/[^0-9]/', '', $order->customer_phone);
 
@@ -78,5 +79,15 @@ class OrderController extends Controller
         );
 
         return back()->with('success', "Order #{$order->order_number} has been updated.");
+    }
+
+    public function resendWhatsapp(Order $order, WhatsAppService $whatsAppService): RedirectResponse
+    {
+        $log = $whatsAppService->sendOrderDeliveryConfirmation($order);
+
+        return back()->with(
+            $log->status === 'failed' ? 'error' : 'success',
+            "WhatsApp delivery confirmation status: ".strtoupper($log->status)." ({$log->provider})."
+        );
     }
 }

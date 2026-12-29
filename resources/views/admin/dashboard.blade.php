@@ -12,7 +12,7 @@
             <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 @foreach($lowStockProducts as $lowP)
                     <a href="{{ route('admin.products.edit', $lowP->id) }}" class="badge badge-warning" style="text-decoration: underline;">
-                        {{ $lowP->name }} ({{ $lowP->stock }} left) &rarr;
+                        {{ $lowP->name }} ({{ $lowP->stock }} left)
                     </a>
                 @endforeach
             </div>
@@ -57,7 +57,7 @@
                 @if(auth()->user()->canAccessSection('reports'))
                     <a href="{{ route('admin.export.orders') }}" class="btn btn-secondary btn-sm">Export CSV</a>
                 @endif
-                <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary btn-sm">All Orders &rarr;</a>
+                <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary btn-sm">All Orders</a>
             </div>
         </div>
 

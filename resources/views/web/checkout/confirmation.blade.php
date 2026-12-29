@@ -1,84 +1,72 @@
 @extends('layouts.app')
 
-@section('title', 'Order Confirmed #' . $order->order_number . ' | Oréon Living')
+@section('title', 'Order Confirmed #' . $order->order_number . ' | ORÉON LIVING')
 
 @section('content')
 <div class="container section-tight">
     <!-- Success Banner -->
     <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: clamp(2rem, 5vw, 4rem); max-width: 850px; margin: 0 auto 3rem; text-align: center;">
-        <div style="width: 72px; height: 72px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <!-- Successful Order Sticker -->
+        <div class="order-success-sticker" aria-label="Order Confirmed Sticker">
+            <svg viewBox="0 0 120 120" width="118" height="118" role="img" aria-label="Order Confirmed">
+                <circle cx="60" cy="60" r="56" fill="#EBF5F0" stroke="#2D6A4F" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <circle cx="60" cy="60" r="44" fill="#2D6A4F"/>
+                <polyline points="42 61 54 73 79 47" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="18" y="84" width="84" height="22" rx="11" fill="#8D725B" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="60" y="99" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CONFIRMED</text>
+            </svg>
         </div>
 
-        <span class="badge badge-success" style="margin-bottom: 0.75rem;">Order Successfully Placed</span>
+        <span class="badge badge-success" style="margin-bottom: 0.75rem;">Payment Successful &bull; Order Placed</span>
         <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem;">Thank You, {{ $order->customer_name }}</h1>
         <p class="lead-text" style="margin-bottom: 1.5rem;">
-            Your order <strong>#{{ $order->order_number }}</strong> has been recorded and scheduled for dispatch from our Bengaluru studio.
+            Your order <strong>#{{ $order->order_number }}</strong> has been confirmed and scheduled for dispatch from our Bengaluru studio.
         </p>
 
-        <div class="flex justify-center gap-2" style="flex-wrap: wrap; margin-bottom: 2rem;">
-            <!-- WhatsApp Order Confirmation (PDF item 110, 150) -->
-            <a href="{{ $whatsappOrderUrl }}" target="_blank" rel="noopener noreferrer" 
-               class="btn" style="background-color: #25D366; color: #FFFFFF;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>
-                <span>Send Confirmation on WhatsApp</span>
-            </a>
-
-            <!-- Download Invoice (PDF item 117) -->
-            <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Printable Tax Invoice</span>
-            </a>
-
-            <a href="{{ route('shop.index') }}" class="btn btn-dark">Continue Shopping</a>
+        <!-- Automated WhatsApp Dispatch Notice -->
+        <div style="background-color: #F0FFF4; border: 1px solid rgba(37, 211, 102, 0.45); border-radius: var(--radius-sm); padding: 0.9rem 1.25rem; max-width: 560px; margin: 0 auto 1.75rem; font-size: 0.875rem; color: #1E6B38;">
+            We have triggered an automated WhatsApp confirmation to <strong>{{ $order->customer_phone }}</strong> asking you to confirm your delivery details.
         </div>
 
-        <!-- UPI Payment Block (PDF item 24) -->
-        @if($order->payment_method === 'upi')
-            <div style="background-color: var(--color-surface-subtle); border: 1.5px dashed var(--color-clay); border-radius: var(--radius-sm); padding: 2rem; max-width: 500px; margin: 0 auto 2.5rem; text-align: center;">
-                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--color-clay);">Complete Your UPI Payment</h3>
-                <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
-                    Scan the QR code below using any UPI App (GPay, PhonePe, Paytm, CRED) or use the UPI ID:
-                </p>
-
-                <!-- Dynamic QR Code (PDF item 24) -->
-                <div style="width: 180px; height: 180px; margin: 0 auto 1.25rem; background: #FFFFFF; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-subtle);">
-                    <img src="{{ $upiData['qr_code_url'] }}" alt="UPI QR Code" style="width: 100%; height: 100%;">
-                </div>
-
-                <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.65rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <span style="font-family: monospace; font-size: 0.9375rem; font-weight: 600;">{{ $upiData['vpa'] }}</span>
-                    <button type="button" onclick="navigator.clipboard.writeText('{{ $upiData['vpa'] }}'); alert('UPI ID copied to clipboard!');" style="font-size: 0.75rem; color: var(--color-clay); font-weight: 600; text-transform: uppercase;">Copy</button>
-                </div>
-
-                <a href="{{ $upiData['upi_link'] }}" class="btn btn-primary btn-block btn-sm">
-                    Open UPI App on Mobile &rarr;
-                </a>
+        @if($order->earnedUpiReward && $order->earnedUpiReward->status === 'eligible')
+            <div style="background-color: var(--color-clay-light); border: 1px dashed var(--color-clay); border-radius: var(--radius-sm); padding: 0.9rem 1.25rem; max-width: 560px; margin: 0 auto 1.75rem; font-size: 0.875rem; color: var(--color-text);">
+                <strong>Reward Unlocked:</strong> Because you paid via UPI, you have earned an extra <strong>5% off</strong> on your next order! It will appear automatically at checkout next time you shop.
             </div>
         @endif
 
+        <div class="flex justify-center gap-2" style="flex-wrap: wrap; margin-bottom: 2.25rem;">
+            <a href="{{ route('account.orders.detail', $order->order_number) }}" class="btn btn-secondary">View My Order</a>
+            <a href="{{ route('shop.index') }}" class="btn btn-primary">Continue Shopping</a>
+        </div>
+
         <!-- Order Summary Details -->
         <div style="border-top: 1px solid var(--color-border); padding-top: 2rem; text-align: left;">
-            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
                 <div>
                     <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: 0.5rem; font-weight: 600;">Shipping To</h4>
                     <p style="font-weight: 600; font-size: 0.9375rem;">{{ $order->shipping_address['name'] ?? $order->customer_name }}</p>
                     <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6;">
-                        {{ $order->shipping_address['address_line_1'] ?? '' }}, 
-                        {{ $order->shipping_address['address_line_2'] ?? '' }}<br>
+                        {{ $order->shipping_address['address_line_1'] ?? '' }}
+                        @if(!empty($order->shipping_address['address_line_2'])), {{ $order->shipping_address['address_line_2'] }}@endif<br>
                         {{ $order->shipping_address['city'] ?? '' }}, {{ $order->shipping_address['state'] ?? '' }} &ndash; {{ $order->shipping_address['postal_code'] ?? '' }}<br>
                         Phone: {{ $order->shipping_address['phone'] ?? $order->customer_phone }}
                     </p>
                 </div>
 
                 <div>
-                    <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: 0.5rem; font-weight: 600;">Order & Payment Info</h4>
+                    <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: 0.5rem; font-weight: 600;">Order &amp; Payment Info</h4>
                     <p style="font-size: 0.875rem; color: var(--color-text); margin-bottom: 0.35rem;">
                         <strong>Order Status:</strong> <span class="badge {{ $order->status_badge_class }}">{{ ucfirst($order->order_status) }}</span>
                     </p>
                     <p style="font-size: 0.875rem; color: var(--color-text); margin-bottom: 0.35rem;">
-                        <strong>Payment Method:</strong> {{ strtoupper($order->payment_method) }} ({{ ucfirst($order->payment_status) }})
+                        <strong>Payment Method:</strong> {{ strtoupper($order->payment_method) }}
+                        <span class="badge badge-success" style="margin-left: 0.35rem;">{{ ucfirst($order->payment_status) }}</span>
                     </p>
+                    @if($order->payment_reference)
+                        <p style="font-size: 0.875rem; color: var(--color-text); margin-bottom: 0.35rem;">
+                            <strong>UPI Ref / UTR:</strong> <span style="font-family: monospace;">{{ $order->payment_reference }}</span>
+                        </p>
+                    @endif
                     <p style="font-size: 0.875rem; color: var(--color-text);">
                         <strong>Placed On:</strong> {{ $order->created_at->format('d M Y, h:i A') }}
                     </p>
@@ -112,12 +100,18 @@
                             <span>&minus; ₹{{ number_format($order->discount, 2) }}</span>
                         </div>
                     @endif
+                    @if($order->upi_discount_applied > 0)
+                        <div class="flex justify-between" style="color: var(--color-success);">
+                            <span>Includes UPI 5% Reward:</span>
+                            <span>₹{{ number_format($order->upi_discount_applied, 2) }}</span>
+                        </div>
+                    @endif
                     <div class="flex justify-between">
                         <span class="text-muted">Shipping:</span>
                         <span>{{ $order->shipping_fee == 0 ? 'FREE' : '₹' . number_format($order->shipping_fee, 2) }}</span>
                     </div>
                     <div class="flex justify-between" style="font-size: 1.125rem; font-weight: 700; border-top: 1px solid var(--color-border); padding-top: 0.5rem; margin-top: 0.25rem;">
-                        <span>Total Paid / Payable:</span>
+                        <span>Total Paid:</span>
                         <span>₹{{ number_format($order->total, 2) }}</span>
                     </div>
                 </div>

@@ -139,8 +139,12 @@ class CartService
         $code = strtoupper(trim($code));
 
         $coupon = Coupon::where('code', $code)->first();
-        if (!$coupon) {
+        if (! $coupon) {
             return ['success' => false, 'message' => 'Invalid promotional coupon code.'];
+        }
+
+        if ($code === 'FIRST10' && Auth::check() && Auth::user()->orders()->whereNotIn('order_status', ['cancelled'])->exists()) {
+            return ['success' => false, 'message' => 'Coupon FIRST10 is valid only on your first order.'];
         }
 
         $subtotal = $cart->subtotal;
@@ -202,11 +206,8 @@ class CartService
         $standardShipping = (float) WebsiteSetting::get('standard_shipping_fee', '149');
 
         $shipping = ($subtotal >= $freeThreshold || $subtotal == 0) ? 0.0 : $standardShipping;
-        
-        // 5% GST inclusive / nominal tax display
-        $taxableAmount = max(0, $subtotal - $discount);
-        $tax = round($taxableAmount * 0.05, 2);
 
+        $taxableAmount = max(0, $subtotal - $discount);
         $total = max(0, $taxableAmount + $shipping);
 
         return [
@@ -218,7 +219,7 @@ class CartService
             'shipping' => round($shipping, 2),
             'free_shipping_threshold' => $freeThreshold,
             'amount_for_free_shipping' => max(0, $freeThreshold - $subtotal),
-            'tax' => $tax,
+            'tax' => 0.0,
             'total' => round($total, 2),
         ];
     }

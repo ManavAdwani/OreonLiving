@@ -79,7 +79,7 @@
                     </div>
                     @if($order->tracking_url)
                         <a href="{{ $order->tracking_url }}" target="_blank" class="btn btn-dark btn-sm">
-                            Open Courier Tracking Portal &rarr;
+                            Open Courier Tracking Portal
                         </a>
                     @endif
                 </div>

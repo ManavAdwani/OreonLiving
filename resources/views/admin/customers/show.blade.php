@@ -21,6 +21,28 @@
         @endif
 
         <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-text-muted); margin: 2rem 0 0.75rem; font-weight: 600;">
+            UPI 5% Next-Order Rewards ({{ $customer->upiRewards->count() }})
+        </h4>
+        @forelse($customer->upiRewards as $reward)
+            <div style="background: var(--admin-bg); border: 1px solid var(--admin-border); border-radius: 4px; padding: 0.85rem; font-size: 0.8125rem; margin-bottom: 0.75rem;">
+                <div class="flex justify-between items-center" style="margin-bottom: 0.3rem;">
+                    <strong>{{ rtrim(rtrim(number_format((float) $reward->discount_percent, 2), '0'), '.') }}% OFF</strong>
+                    @if($reward->status === 'eligible')
+                        <span class="badge badge-success">Eligible</span>
+                    @else
+                        <span class="badge badge-dark">Redeemed</span>
+                    @endif
+                </div>
+                <div>Earned from: #{{ $reward->earnedOrder?->order_number ?? '—' }}</div>
+                @if($reward->redeemedOrder)
+                    <div style="color: var(--admin-text-muted);">Redeemed on: #{{ $reward->redeemedOrder->order_number }} ({{ $reward->redeemed_at?->format('d M Y') }})</div>
+                @endif
+            </div>
+        @empty
+            <p style="font-size: 0.8125rem; color: var(--admin-text-muted);">No UPI rewards earned yet.</p>
+        @endforelse
+
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-text-muted); margin: 2rem 0 0.75rem; font-weight: 600;">
             Saved Addresses ({{ $customer->addresses->count() }})
         </h4>
         @foreach($customer->addresses as $addr)

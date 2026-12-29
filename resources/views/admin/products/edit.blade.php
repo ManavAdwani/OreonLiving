@@ -11,8 +11,8 @@
                 <span style="font-size: 0.8125rem; color: var(--admin-text-muted);">SKU: {{ $product->sku }} &bull; Changes will immediately reflect in the public catalog and generate an audit log record.</span>
             </div>
             <div class="flex gap-1">
-                <a href="{{ route('product.show', $product->slug) }}" target="_blank" class="btn btn-secondary btn-sm">View Live Page &nearr;</a>
-                <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Products</a>
+                <a href="{{ route('product.show', $product->slug) }}" target="_blank" class="btn btn-secondary btn-sm">View Live Page</a>
+                <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">Back to Products</a>
             </div>
         </div>
 

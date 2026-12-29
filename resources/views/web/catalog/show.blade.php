@@ -183,7 +183,7 @@
             <!-- Pin Code Serviceability Check (PDF item 140, 142) -->
             <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem 1.5rem; border-radius: var(--radius-sm); margin-bottom: 2rem;">
                 <label for="pincodeInput" style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem;">
-                    Check Delivery & Cash on Delivery (Pin Code)
+                    Check Delivery Availability (Pin Code)
                 </label>
                 <div class="flex gap-1">
                     <input type="text" id="pincodeInput" placeholder="Enter 6-digit postal code (e.g. 560001)" maxlength="6" class="form-control" style="font-size: 0.875rem;">
@@ -239,6 +239,30 @@
             </div>
         </div>
     </div>
+
+    <!-- Product-Specific FAQs Section -->
+    @if($product->faqs->isNotEmpty())
+        <section style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: clamp(2rem, 4vw, 3rem); margin-bottom: 4rem;">
+            <div style="margin-bottom: 1.75rem;">
+                <span class="text-uppercase text-xs text-clay">Product Questions</span>
+                <h2 style="margin-top: 0.25rem;">Frequently Asked Questions</h2>
+                <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.35rem;">Specific care, sizing, and usage answers for {{ $product->name }}.</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                @foreach($product->faqs as $faq)
+                    <details style="border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 1rem 1.25rem; background-color: var(--color-bg);">
+                        <summary style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; cursor: pointer; color: var(--color-text);">
+                            {{ $faq->question }}
+                        </summary>
+                        <div style="margin-top: 0.75rem; color: var(--color-text-muted); font-size: 0.92rem; line-height: 1.75; white-space: pre-line;">
+                            {{ $faq->answer }}
+                        </div>
+                    </details>
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     <!-- Customer Reviews Section (PDF item 27) -->
     <section style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: clamp(2rem, 4vw, 3.5rem); margin-bottom: 5rem;">
@@ -369,7 +393,7 @@
             resultDiv.style.display = 'block';
             if (data.serviceable) {
                 resultDiv.style.color = 'var(--color-success)';
-                resultDiv.innerHTML = `<strong>✓ Serviceable:</strong> ${data.message} Estimated arrival by <strong>${data.estimated_date}</strong>. Cash on Delivery is available.`;
+                resultDiv.innerHTML = `<strong>Serviceable:</strong> ${data.message} Estimated arrival by <strong>${data.estimated_date}</strong>.`;
             } else {
                 resultDiv.style.color = 'var(--color-danger)';
                 resultDiv.textContent = data.message || 'Delivery not available to this postal code.';

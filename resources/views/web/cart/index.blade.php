@@ -110,7 +110,7 @@
                 </div>
 
                 <div style="padding: 1.25rem 1.5rem; background: var(--color-surface-subtle); display: flex; justify-content: space-between; align-items: center;">
-                    <a href="{{ route('shop.index') }}" style="font-size: 0.875rem; color: var(--color-clay); font-weight: 500;">&larr; Continue Exploring</a>
+                    <a href="{{ route('shop.index') }}" style="font-size: 0.875rem; color: var(--color-clay); font-weight: 500;">Continue Exploring</a>
                     <span style="font-size: 0.8125rem; color: var(--color-text-muted);">Secure SSL Checkout Encrypted</span>
                 </div>
             </div>
@@ -136,12 +136,18 @@
                     @else
                         <form action="{{ route('cart.coupon') }}" method="POST" style="display: flex; gap: 0.5rem;">
                             @csrf
-                            <input type="text" name="code" placeholder="e.g. WELCOME10" required class="form-control" style="text-transform: uppercase; font-size: 0.875rem; padding: 0.6rem 0.85rem;">
+                            <input type="text" name="code" placeholder="e.g. FIRST10" required class="form-control" style="text-transform: uppercase; font-size: 0.875rem; padding: 0.6rem 0.85rem;">
                             <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
                         </form>
-                        <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">Try code <strong>WELCOME10</strong> for 10% off your first order.</p>
+                        <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">Use <strong>FIRST10</strong> to get a flat 10% off on your first order.</p>
                     @endif
                 </div>
+
+                @if(isset($eligibleUpiReward) && $eligibleUpiReward)
+                    <div style="background-color: var(--color-success-bg); border: 1px solid rgba(45,106,79,0.25); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--color-success);">
+                        <strong>Reward Unlocked:</strong> You are eligible for an extra <strong>5% off</strong> on this order from your previous UPI payment. Claim it during checkout.
+                    </div>
+                @endif
 
                 <!-- Financial Summary Box -->
                 <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 1.5rem;">
@@ -162,7 +168,7 @@
                             </div>
                         @endif
 
-                        <div class="flex justify-between">
+                        <div class="flex justify-between" style="border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 0.75rem;">
                             <span class="text-muted">Estimated Shipping:</span>
                             @if($shipping == 0)
                                 <span style="font-weight: 600; color: var(--color-success);">FREE</span>
@@ -171,24 +177,15 @@
                             @endif
                         </div>
 
-                        <div class="flex justify-between text-xs text-muted" style="border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 0.75rem;">
-                            <span>Estimated 5% GST (Included):</span>
-                            <span>₹{{ number_format($tax, 2) }}</span>
-                        </div>
-
                         <div class="flex justify-between items-baseline" style="font-size: 1.25rem; font-weight: 700; color: var(--color-text);">
                             <span>Grand Total:</span>
                             <span>₹{{ number_format($total, 2) }}</span>
                         </div>
                     </div>
 
-                    <a href="{{ route('checkout.index') }}" class="btn btn-primary btn-block btn-lg" style="margin-bottom: 1rem;">
-                        Proceed to Checkout &rarr;
+                    <a href="{{ route('checkout.index') }}" class="btn btn-primary btn-block btn-lg">
+                        Proceed to Checkout
                     </a>
-
-                    <div style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.5;">
-                        <p>Instant UPI (GPay, PhonePe, Paytm), Cards & Cash on Delivery accepted.</p>
-                    </div>
                 </div>
             </div>
         </div>

@@ -20,16 +20,20 @@ class Order extends Model
         'shipping_address',
         'subtotal',
         'discount',
+        'upi_discount_applied',
         'coupon_code',
         'shipping_fee',
         'tax',
         'total',
         'payment_method',
         'payment_status',
+        'payment_reference',
         'order_status',
         'tracking_number',
         'carrier_name',
         'tracking_url',
+        'whatsapp_confirmation_sent_at',
+        'whatsapp_confirmation_status',
         'notes',
         'cancellation_reason',
         'return_reason',
@@ -44,9 +48,11 @@ class Order extends Model
             'shipping_address' => 'array',
             'subtotal' => 'decimal:2',
             'discount' => 'decimal:2',
+            'upi_discount_applied' => 'decimal:2',
             'shipping_fee' => 'decimal:2',
             'tax' => 'decimal:2',
             'total' => 'decimal:2',
+            'whatsapp_confirmation_sent_at' => 'datetime',
         ];
     }
 
@@ -58,6 +64,21 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function whatsappLogs(): HasMany
+    {
+        return $this->hasMany(WhatsappLog::class)->latest();
+    }
+
+    public function earnedUpiReward(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(UpiReward::class, 'earned_order_id');
+    }
+
+    public function redeemedUpiReward(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(UpiReward::class, 'redeemed_order_id');
     }
 
     public function getStatusBadgeClassAttribute(): string

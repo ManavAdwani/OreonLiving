@@ -7,12 +7,22 @@
     <div class="admin-card">
         <div class="admin-card-header">
             <h3 class="admin-card-title">Edit FAQ #{{ $faq->id }}</h3>
-            <a href="{{ route('admin.faqs.index') }}" class="btn btn-secondary btn-sm">&larr; Back to FAQs</a>
+            <a href="{{ route('admin.faqs.index') }}" class="btn btn-secondary btn-sm">Back to FAQs</a>
         </div>
 
         <form action="{{ route('admin.faqs.update', $faq) }}" method="POST" style="padding: 2rem;">
             @csrf
             @method('PUT')
+
+            <div class="form-group">
+                <label class="form-label">Associated Product (Leave blank for General FAQ)</label>
+                <select name="product_id" class="form-control">
+                    <option value="">General Store FAQ</option>
+                    @foreach($products as $prod)
+                        <option value="{{ $prod->id }}" {{ (string) old('product_id', $faq->product_id) === (string) $prod->id ? 'selected' : '' }}>{{ $prod->name }}</option>
+                    @endforeach
+                </select>
+            </div>
 
             <div class="form-group">
                 <label class="form-label">Category Group *</label>

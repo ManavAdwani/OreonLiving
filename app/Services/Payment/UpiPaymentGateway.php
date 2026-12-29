@@ -45,19 +45,31 @@ class UpiPaymentGateway implements PaymentGatewayInterface
 
     public function generateUpiPayload(Order $order): array
     {
-        $amount = number_format($order->total, 2, '.', '');
-        $note = "Order {$order->order_number}";
-        
-        // Standard NPCI UPI URI Scheme
-        $upiLink = "upi://pay?pa={$this->vpa}&pn=" . urlencode($this->merchantName) . "&tr={$order->order_number}&am={$amount}&cu=INR&tn=" . urlencode($note);
+        return $this->generateUpiPayloadForReference(
+            reference: $order->order_number,
+            amount: (float) $order->total,
+            note: "Order {$order->order_number}"
+        );
+    }
 
-        // QR Code generation via SVG API or data representation
-        $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" . urlencode($upiLink);
+    /**
+     * Generate a dynamic UPI intent link and QR code URL for a pre-order payment reference.
+     *
+     * @return array{vpa: string, merchant_name: string, amount: string, reference: string, upi_link: string, qr_code_url: string}
+     */
+    public function generateUpiPayloadForReference(string $reference, float $amount, ?string $note = null): array
+    {
+        $formattedAmount = number_format($amount, 2, '.', '');
+        $txnNote = $note ?: "Oréon Living Payment {$reference}";
+
+        $upiLink = "upi://pay?pa={$this->vpa}&pn=".urlencode($this->merchantName)."&tr={$reference}&am={$formattedAmount}&cu=INR&tn=".urlencode($txnNote);
+        $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data='.urlencode($upiLink);
 
         return [
             'vpa' => $this->vpa,
             'merchant_name' => $this->merchantName,
-            'amount' => $amount,
+            'amount' => $formattedAmount,
+            'reference' => $reference,
             'upi_link' => $upiLink,
             'qr_code_url' => $qrCodeUrl,
         ];

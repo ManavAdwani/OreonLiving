@@ -74,6 +74,11 @@ class Product extends Model
         return $this->hasMany(Review::class)->where('status', 'approved')->latest();
     }
 
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(Faq::class)->orderBy('sort_order');
+    }
+
     public function primaryImage()
     {
         return $this->images()->where('is_primary', true)->first() 

@@ -32,7 +32,8 @@ class CustomerController extends Controller
     {
         abort_if($customer->role !== 'customer', 404);
 
-        $customer->load(['addresses', 'orders.items']);
+        $customer->load(['addresses', 'orders.items', 'upiRewards.earnedOrder', 'upiRewards.redeemedOrder']);
+
         return view('admin.customers.show', compact('customer'));
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Oréon Living | Natural Bio-Active Earthen Clay & Terracotta')
+@section('title', 'ORÉON LIVING | Premium Sustainable Handcrafted Home & Living')
 
 @section('content')
 @php
@@ -30,7 +30,7 @@
                 <div class="flex items-center gap-3" style="flex-wrap: wrap;">
                     <a href="{{ $heroBtnUrl }}" class="btn btn-primary btn-lg">{{ $heroBtnText }}</a>
                     <a href="{{ route('pages.about') }}" class="hero-editorial-link">
-                        Our Craft Philosophy <span class="arrow">&rarr;</span>
+                        Our Story
                     </a>
                 </div>
 
@@ -108,7 +108,7 @@
                 </h2>
                 <p class="text-muted" style="font-size: 0.9375rem; margin-top: 0.25rem;">Purposeful earthen vessels sculpted for modern spaces and ancient wellness rituals.</p>
             </div>
-            <a href="{{ route('shop.index') }}" class="btn btn-secondary btn-sm">Explore All Categories &rarr;</a>
+            <a href="{{ route('shop.index') }}" class="btn btn-secondary btn-sm">Explore All Categories</a>
         </div>
 
         <div class="collections-mosaic">
@@ -118,7 +118,7 @@
                 <div class="collection-tile-overlay"></div>
                 <div class="collection-tile-content">
                     <h3 class="collection-tile-title">Water Carafes & Coolers</h3>
-                    <span class="collection-tile-sub">Naturally chilled, alkaline hydration &rarr;</span>
+                    <span class="collection-tile-sub">Naturally chilled, alkaline hydration</span>
                 </div>
             </a>
 
@@ -128,7 +128,7 @@
                 <div class="collection-tile-overlay"></div>
                 <div class="collection-tile-content">
                     <h3 class="collection-tile-title">Botanical Planters</h3>
-                    <span class="collection-tile-sub">Breathable root aeration &rarr;</span>
+                    <span class="collection-tile-sub">Breathable root aeration</span>
                 </div>
             </a>
 
@@ -138,7 +138,7 @@
                 <div class="collection-tile-overlay"></div>
                 <div class="collection-tile-content">
                     <h3 class="collection-tile-title">Clay Cookware</h3>
-                    <span class="collection-tile-sub">Nutrient-preserving slow cooking &rarr;</span>
+                    <span class="collection-tile-sub">Nutrient-preserving slow cooking</span>
                 </div>
             </a>
 
@@ -148,7 +148,7 @@
                 <div class="collection-tile-overlay"></div>
                 <div class="collection-tile-content">
                     <h3 class="collection-tile-title">Tableware & Dining</h3>
-                    <span class="collection-tile-sub">Earthen platters & tumblers &rarr;</span>
+                    <span class="collection-tile-sub">Earthen platters & tumblers</span>
                 </div>
             </a>
         </div>
@@ -166,7 +166,7 @@
                 </h2>
                 <p class="text-muted" style="font-size: 0.9375rem; margin-top: 0.25rem;">Each vessel bears the subtle thumbprint of the master potter who shaped it on the wheel.</p>
             </div>
-            <a href="{{ route('shop.index') }}" class="btn btn-secondary btn-sm">View Full Catalog &rarr;</a>
+            <a href="{{ route('shop.index') }}" class="btn btn-secondary btn-sm">View Full Catalog</a>
         </div>
 
         <div class="product-grid">
@@ -192,7 +192,7 @@
                 &mdash; RAMACHANDRAN K. &middot; 4TH GENERATION MASTER ARTISAN
             </p>
             <div style="margin-top: 2.5rem;">
-                <a href="{{ route('pages.about') }}" class="btn btn-primary btn-sm">Discover Our Craft Philosophy &rarr;</a>
+                <a href="{{ route('pages.about') }}" class="btn btn-primary btn-sm">Discover Our Story</a>
             </div>
         </div>
     </div>
@@ -270,7 +270,7 @@
                 </h2>
                 <p class="text-muted" style="font-size: 0.9375rem; margin-top: 0.25rem;">Vessels that have found a cherished permanent place in over 5,000 households.</p>
             </div>
-            <a href="{{ route('shop.index', ['sort' => 'bestseller']) }}" class="btn btn-secondary btn-sm">Explore All Bestsellers &rarr;</a>
+            <a href="{{ route('shop.index', ['sort' => 'bestseller']) }}" class="btn btn-secondary btn-sm">Explore All Bestsellers</a>
         </div>
 
         <div class="product-grid">
@@ -299,7 +299,7 @@
             </p>
             <div style="margin-top: 1.75rem;">
                 <a href="{{ route('shop.index') }}" class="btn btn-primary btn-sm" style="background-color: #FAF7F2; color: #1C1917; border-color: #FAF7F2;">
-                    Experience The Collection &rarr;
+                    Experience The Collection
                 </a>
             </div>
         </div>

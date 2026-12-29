@@ -49,8 +49,10 @@ class SettingController extends Controller
             // 5. Social Presence
             'instagram_url' => 'nullable|url|max:255',
             'facebook_url' => 'nullable|url|max:255',
-            'pinterest_url' => 'nullable|url|max:255',
+            'x_url' => 'nullable|url|max:255',
             'youtube_url' => 'nullable|url|max:255',
+            'pinterest_url' => 'nullable|url|max:255',
+            'linkedin_url' => 'nullable|url|max:255',
 
             // 6. Search Engine Optimization (SEO Defaults)
             'meta_title_default' => 'nullable|string|max:150',
@@ -77,8 +79,10 @@ class SettingController extends Controller
             'standard_shipping_fee' => 'shipping',
             'instagram_url' => 'social',
             'facebook_url' => 'social',
-            'pinterest_url' => 'social',
+            'x_url' => 'social',
             'youtube_url' => 'social',
+            'pinterest_url' => 'social',
+            'linkedin_url' => 'social',
             'meta_title_default' => 'seo',
             'meta_description_default' => 'seo',
             'meta_keywords_default' => 'seo',

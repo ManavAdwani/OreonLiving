@@ -683,6 +683,14 @@ class DatabaseSeeder extends Seeder
 
         // 5. Coupons
         Coupon::create([
+            'code' => 'FIRST10',
+            'type' => 'percentage',
+            'value' => 10.00,
+            'minimum_order' => 0,
+            'status' => true,
+        ]);
+
+        Coupon::create([
             'code' => 'WELCOME10',
             'type' => 'percentage',
             'value' => 10.00,
@@ -915,8 +923,13 @@ class DatabaseSeeder extends Seeder
             'address' => 'Oréon Living Studio, 42 Pottery Lane, Heritage Crafts District, Bengaluru 560001, Karnataka',
             'meta_pixel_id' => '123456789012345',
             'google_analytics_id' => 'G-OREON12345',
-            'instagram_url' => 'https://instagram.com/oreonliving',
-            'facebook_url' => 'https://facebook.com/oreonliving',
+            'instagram_url' => 'https://www.instagram.com/oreonliving/',
+            'facebook_url' => 'https://www.facebook.com/share/1FV5gSqnms/',
+            'x_url' => 'https://x.com/oreonliving',
+            'youtube_url' => 'https://www.youtube.com/@oreonliving',
+            'pinterest_url' => 'https://pin.it/4WLMp9jMb',
+            'linkedin_url' => 'https://www.linkedin.com/company/oreon-living',
+            'meta_title_default' => 'ORÉON LIVING | Premium Sustainable Handcrafted Home & Living',
             'free_shipping_threshold' => '1999',
             'standard_shipping_fee' => '149',
         ];

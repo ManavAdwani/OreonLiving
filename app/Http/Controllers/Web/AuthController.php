@@ -71,6 +71,9 @@ class AuthController extends Controller
             'email' => 'required|email|max:150|unique:users,email',
             'phone' => 'nullable|string|max:20',
             'password' => 'required|string|min:8|confirmed',
+            'marketing_consent' => 'accepted',
+        ], [
+            'marketing_consent.accepted' => 'Please tick the checkbox to confirm promotional email consent before creating your account.',
         ]);
 
         $user = User::create([
@@ -79,6 +82,8 @@ class AuthController extends Controller
             'phone' => $validated['phone'] ?? null,
             'role' => 'customer',
             'is_active' => true,
+            'marketing_consent' => true,
+            'marketing_consent_at' => now(),
             'password' => Hash::make($validated['password']),
         ]);
 
@@ -87,7 +92,7 @@ class AuthController extends Controller
 
         $this->cartService->mergeGuestCartToUser($user);
 
-        return redirect()->route('account.dashboard')->with('success', 'Welcome to Oréon Living! Your account has been created.');
+        return redirect()->intended(route('account.dashboard'))->with('success', 'Welcome to Oréon Living! Your account has been created.');
     }
 
     public function logout(Request $request): RedirectResponse
